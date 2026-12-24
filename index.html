@@ -1,141 +1,229 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Batuhan Amirzehni</title>
-    <link rel="stylesheet" href="styles.css">
-    <style>
-        body {
-            font-family: 'Helvetica', sans-serif;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-start;
-            height: 100vh;
-            margin: 0;
-            text-align: center;
-            letter-spacing: 1px;
-            line-height: 26px;
-            padding: 0 25px;
-        }
-
-        header, footer {
-            width: 100%;
-            max-width: 800px;
-            text-align: left;
-            padding: 0;
-            margin-top: 50px; 
-        }
-
-        main {
-            width: 100%;
-            max-width: 800px;
-            text-align: left;
-            padding: 0 20px;
-            margin-top: 25px; 
-        }
-
-        section {
-            margin-top: 30px; 
-        }
-
-        h1, h2 {
-            font-family: 'Helvetica', sans-serif;
-            font-size: 18px; 
-            font-weight: 340;
-            margin: 0 0 8px; 
-            color: #f88927;
-        }
-
-        p {
-            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-            font-weight: 300;
-            font-size: 16px; 
-            margin: 0 0 12px;
-            color: rgb(47, 47, 47);
-        }
-
-        header {
-            text-align: left;
-        }
-
-        footer {
-            text-align: center;
-            margin-top: 50px;
-        }
-
-        footer p {
-            font-size: 12px; 
-        }
-
-        a {
-            text-decoration: none;
-            color: #f88927;
-            font-weight: 300;
-            transition: color 0.5s ease-in-out;
-        }
-
-        a:hover {
-            color: #f87800; 
-            text-decoration: underline; 
-        }
-
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Batuhan Amirzehni is a computer science student building software in London.">
+  <title>Batuhan Amirzehni | Software Engineering</title>
+  <style>
+    :root { color-scheme: light dark; --bg: #f7f7f2; --text: #17211e; --muted: #505e58; --accent: #006b4b; --line: #d1dcd4; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #151c1b; --text: #edf3ef; --muted: #bac8c0; --accent: #82dbb3; --line: #34453d; } }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    a { color: inherit; text-underline-offset: 4px; }
+    a:hover { color: var(--accent); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+    .wrap { width: min(100% - 48px, 900px); margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 28px 0; border-bottom: 1px solid var(--line); }
+    .brand { font-weight: 650; text-decoration: none; letter-spacing: -.02em; }
+    nav { display: flex; flex-wrap: wrap; gap: 20px; color: var(--muted); font-size: .875rem; }
+    nav a { text-decoration: none; }
+    .hero { padding: clamp(76px, 12vw, 140px) 0 96px; }
+    .eyebrow, .label { color: var(--accent); font-size: .75rem; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { max-width: 760px; margin: 20px 0 24px; font-size: clamp(3rem, 8vw, 6.5rem); letter-spacing: -.055em; line-height: 1; font-weight: 650; }
+    .hero p { max-width: 600px; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.25rem); }
+    .links { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 30px; font-weight: 600; }
+    section { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; padding: 52px 0; border-top: 1px solid var(--line); }
+    h2 { margin: 0; font-size: .8rem; color: var(--accent); letter-spacing: .1em; text-transform: uppercase; }
+    h3 { margin: 0 0 8px; font-size: 1.3rem; letter-spacing: -.025em; }
+    .content p { margin: 0 0 18px; color: var(--muted); }
+    .content p:last-child { margin-bottom: 0; }
+    .item + .item { margin-top: 36px; }
+    .meta { font-size: .8rem; letter-spacing: .04em; color: var(--accent) !important; }
+    .project-link { display: inline-block; margin-top: 2px; font-size: .9rem; font-weight: 600; }
+    footer { border-top: 1px solid var(--line); padding: 30px 0 48px; color: var(--muted); font-size: .8rem; }
+    @media (max-width: 600px) { header { align-items: flex-start; flex-direction: column; } .hero { padding: 72px 0; } section { grid-template-columns: 1fr; gap: 20px; padding: 40px 0; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  #language-toggle { font: inherit; color: var(--text); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; cursor: pointer; }
+    #language-toggle:hover { border-color: var(--accent); color: var(--accent); }
+    #language-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .item + .item { border-top: 1px solid var(--line); padding-top: 28px; }
+  /* Visual system */
+    :root { --bg: #f5f5f7; --text: #1d1d1f; --muted: #51545c; --accent: #0059b8; --line: #d9dce3; --surface: #fff; --shade: rgba(30, 48, 86, .09); --halo: rgba(74, 123, 255, .16); --headline: #5468be; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #080d18; --text: #f5f7ff; --muted: #bbc5d8; --accent: #97c5ff; --line: #303b50; --surface: #151e2d; --shade: rgba(0, 0, 0, .24); --halo: rgba(66, 95, 207, .28); --headline: #aab8ff; } }
+    body { background: var(--bg); }
+    .wrap { width: min(100% - 48px, 1050px); }
+    header { border-color: var(--line); }
+    .brand { font-size: 1rem; }
+    nav { align-items: center; gap: 22px; }
+    nav a { transition: color .2s ease; }
+    .hero { position: relative; isolation: isolate; text-align: center; padding: clamp(90px, 13vw, 160px) 0 clamp(100px, 14vw, 170px); }
+    .hero::before { content: ""; position: absolute; z-index: -1; inset: -30px -10% 0; background: radial-gradient(ellipse at 50% 30%, var(--halo), transparent 65%); pointer-events: none; }
+    .eyebrow { display: inline-block; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--accent); }
+    h1 { max-width: 900px; margin: 28px auto; font-size: clamp(3.5rem, 8vw, 6.8rem); line-height: .98; background: linear-gradient(120deg, var(--text) 20%, var(--headline) 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero p { margin: 0 auto; max-width: 620px; }
+    .hero .links { justify-content: center; align-items: center; margin-top: 32px; }
+    .hero .links a { text-decoration: none; }
+    .hero .links a:first-child { padding: 12px 22px; border-radius: 999px; background: #0066cc; color: white; }
+    .hero .links a:first-child:hover { background: #0055aa; }
+    section { display: block; padding: 42px 0; border: 0; }
+    h2 { margin: 0 0 24px; color: var(--text); font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.045em; text-transform: none; line-height: 1.1; }
+    h3 { font-size: 1.4rem; line-height: 1.2; }
+    #about .content, #links .content { padding: clamp(28px, 5vw, 48px); border-radius: 30px; background: var(--surface); box-shadow: 0 18px 55px var(--shade); }
+    #about .content p, #links .content p { max-width: 760px; font-size: 1.1rem; }
+    #projects .content { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    #projects .item { margin: 0; padding: 22px; border: 1px solid var(--line); border-radius: 30px; background: var(--surface); box-shadow: 0 18px 55px var(--shade); transition: transform .25s ease, box-shadow .25s ease; }
+    #projects .item:hover { transform: translateY(-4px); box-shadow: 0 24px 65px var(--shade); }
+    #projects .item::before { display: flex; align-items: flex-end; height: 178px; margin-bottom: 24px; padding: 22px; border-radius: 20px; color: white; font-size: 2rem; font-weight: 700; letter-spacing: -.04em; overflow: hidden; }
+    #projects article:nth-of-type(1)::before { content: "iOS / 01"; background: radial-gradient(circle at 78% 20%, #ddd0ff 0, transparent 32%), linear-gradient(135deg, #6857d9, #263777 80%); }
+    #projects article:nth-of-type(2)::before { content: "API / 02"; background: radial-gradient(circle at 75% 20%, #86e5ec 0, transparent 32%), linear-gradient(135deg, #147c9d, #182d6b 85%); }
+    #projects article:nth-of-type(3)::before { content: "Android / 03"; background: radial-gradient(circle at 75% 20%, #ffd998 0, transparent 33%), linear-gradient(135deg, #c65d68, #7a3b82 85%); }
+    #projects article:nth-of-type(4)::before { content: "Game / 04"; background: radial-gradient(circle at 75% 20%, #c3f4d8 0, transparent 32%), linear-gradient(135deg, #438f82, #24466c 85%); }
+    .meta { margin-bottom: 10px !important; }
+    .project-link { color: var(--accent); }
+    #education .content { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    #education .item, #education .item + .item { margin: 0; padding: 25px; border: 1px solid var(--line); border-radius: 24px; background: var(--surface); }
+    #education h3 { font-size: 1.1rem; }
+    #links .links { margin-top: 22px; }
+    footer { margin-top: 50px; }
+    @media (max-width: 700px) { header { flex-direction: column; align-items: flex-start; } nav { gap: 14px; } .hero { padding: 80px 0 95px; } #projects .content, #education .content { grid-template-columns: 1fr; } section { padding: 32px 0; } }
+    @media (prefers-reduced-motion: reduce) { #projects .item, nav a { transition: none; } #projects .item:hover { transform: none; } }
+  @media (prefers-reduced-motion: no-preference) {
+      @keyframes arrive { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+      .hero > * { animation: arrive .8s cubic-bezier(.2,.7,.2,1) both; }
+      .hero h1 { animation-delay: .08s; }
+      .hero p { animation-delay: .16s; }
+      .hero .links { animation-delay: .24s; }
+      .reveal, #projects .item.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1), box-shadow .25s ease; }
+      .reveal.is-visible, .reveal:focus-within, #projects .item.reveal.is-visible { opacity: 1; transform: translateY(0); }
+      #projects .item.reveal.is-visible:hover { transform: translateY(-4px); }
+    }
+    footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    #back-to-top { color: var(--text); border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px; text-decoration: none; font-weight: 600; }
+    #back-to-top:hover { color: var(--accent); border-color: var(--accent); }
+  .hero:before { background: radial-gradient(ellipse 65% 50% at 50% 50%, var(--halo), transparent 100%); } .eyebrow { background: transparent; border: 0; padding: 0; } @media (max-width: 700px) { h1 { font-size: clamp(2.25rem, 10vw, 3.5rem); overflow-wrap: anywhere; } } </style>
 </head>
-    
 <body>
-
+  <div class="wrap">
     <header>
-        <p style="font-weight: 380; font-size: 17px; color: rgb(47, 47, 47);">
-            Hi, I'm Batuhan Amirzehni!
-        </p>
+      <a class="brand" href="#top">Batuhan Amirzehni</a>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#links">Links</a>
+      <button id="language-toggle" type="button" lang="tr" aria-label="Switch language to Turkish" hidden>Türkçe</button>
+      </nav>
     </header>
-
-    <main>
-        <section>
-            <h2>About Me</h2>
-            <p>
-                I am a second year Computer Science student at the University of Westminster with a strong foundation in Python, Java, JavaScript, Swift, HTML, and CSS. 
-                <br><br>Through my coursework in Software Development, Computer System Fundamentals, and Web Design and Development, I have developed a solid understanding of both back-end and front-end technologies. 
-                <br> I am eager to apply my programming skills and academic knowledge in a real-world software development setting. 
-                <br><br>Currently, I am seeking internship opportunities to further enhance my practical experience and contribute to meaningful projects.
-            </p>
-        </section>
-
-        <section>
-            <h2>Projects</h2>
-            <p> Currently developing my own project using Swift! </p>
-        </section>
-
-        <section>
-            <h2>Education</h2>
-            <p>
-                Bachelor of Science in Computer Science<br>
-                University of Westminster <br> London, UK - September 2024 to Present (Expected Graduation: May 2027)
-                <br><br>
-                Bachelor of Arts in Advertising<br>
-                Bahcesehir University <br> Istanbul, Türkiye - September 2018 to June 2022
-                <br><br>
-                Certificate in English (TOEFL & IELTS)<br>
-                IAE <br> San Diego, California, USA - April 2023 to April 2024
-            </p>
-        </section>
-
-        <section>
-            <h2>Links</h2>
-            <p>
-                <a href="https://www.linkedin.com/in/batuhan-amirzehni" target="_blank">LinkedIn</a>
-                <a>,</a>
-                <a href="https://github.com/batuzihni" target="_blank">GitHub</a>
-            </p>
-        </section>
-        
+    <main id="top">
+      <div class="hero">
+        <div class="eyebrow">Software engineering · London</div>
+        <h1>Building thoughtful software.</h1>
+        <p>I'm Batuhan, a final-year Computer Science student at the University of Westminster, interested in backend engineering and software development.</p>
+        <div class="links"><a href="#projects">Explore my work ↓</a><a href="https://github.com/batuzihni">GitHub ↗</a></div>
+      </div>
+      <section id="about">
+        <h2>About</h2>
+        <div class="content">
+          <p>I work across backend and frontend technologies, with a foundation in Java, Python, JavaScript, Swift, HTML and CSS. My coursework and projects have given me opportunities to put those skills into practice.</p>
+          <p>I'm seeking graduate software engineering opportunities where I can keep learning and contribute to meaningful projects.</p>
+        </div>
+      </section>
+      <section id="projects">
+        <h2>Selected projects</h2>
+        <div class="content">
+          <article class="item">
+            <p class="meta">SwiftUI · SwiftData · Swift Charts</p>
+            <h3>CineTrack</h3>
+            <p>An iOS film-tracking app with a watchlist, viewing analytics and a Movie Night planner. Coursework project in progress.</p>
+          </article>
+          <article class="item">
+            <p class="meta">Java · JAX-RS · Jersey</p>
+            <h3>Smart Campus REST API</h3>
+            <p>A REST API for managing campus rooms, sensors and sensor readings, built with Java, JAX-RS and Maven.</p>
+            <a class="project-link" href="https://github.com/batuzihni/smart-campus-jaxrs-api">View project on GitHub ↗</a>
+          </article>
+          <article class="item">
+            <p class="meta">Kotlin · Android · Room</p>
+            <h3>Meal Search and Storage App</h3>
+            <p>A Kotlin and Compose app that searches TheMealDB and stores meals locally with Room.</p>
+            <a class="project-link" href="https://github.com/batuzihni/MealPrepApp">View project on GitHub ↗</a>
+          </article>
+          <article class="item">
+            <p class="meta">Kotlin · Jetpack Compose</p>
+            <h3>CrossMath</h3>
+            <p>An Android maths game built with Kotlin and Jetpack Compose.</p>
+            <a class="project-link" href="https://github.com/batuzihni/crossmath-android-app">View project on GitHub ↗</a>
+          </article>
+        </div>
+      </section>
+      <section id="education">
+        <h2>Education</h2>
+        <div class="content">
+          <div class="item"><h3>BSc Computer Science</h3><p>University of Westminster · London<br>September 2024 – present · Expected graduation May 2027</p></div>
+          <div class="item"><h3>BA Advertising</h3><p>Bahçeşehir University · Istanbul<br>September 2018 – June 2022</p></div>
+          <div class="item"><h3>Certificate in English (TOEFL &amp; IELTS)</h3><p>IAE · San Diego<br>April 2023 – April 2024</p></div>
+        </div>
+      </section>
+      <section id="links">
+        <h2>Links</h2>
+        <div class="content"><p>Find more of my work and connect with me.</p><div class="links"><a href="https://www.linkedin.com/in/batuhan-amirzehni">LinkedIn ↗</a><a href="https://github.com/batuzihni">GitHub ↗</a></div></div>
+      </section>
     </main>
-
-    <footer>
-        <p>&copy; 2025 Batuhan Amirzehni. All rights reserved.</p>
-    </footer>
-
+    <footer><span>© 2026 Batuhan Amirzehni</span><a id="back-to-top" href="#">Back to top ↑</a></footer>
+  </div>
+<script>
+  (() => {
+    const button = document.getElementById('language-toggle');
+    const translations = [
+      ['nav a[href="#about"]', 'Hakkımda'],
+      ['nav a[href="#projects"]', 'Projeler'],
+      ['nav a[href="#education"]', 'Eğitim'],
+      ['nav a[href="#links"]', 'Bağlantılar'],
+      ['.eyebrow', 'Yazılım mühendisliği · Londra'],
+      ['h1', 'Fikirleri yazılıma dönüştürüyorum.'],
+      ['.hero > p', 'Ben Batuhan. University of Westminster’da bilgisayar bilimi son sınıf öğrencisiyim; backend mühendisliği ve yazılım geliştirmeyle ilgileniyorum.'],
+      ['.hero .links a:first-child', 'Projelerimi keşfet ↓'],
+      ['#about h2', 'Hakkımda'],
+      ['#about .content p:nth-child(1)', 'Java, Python, JavaScript, Swift, HTML ve CSS temeliyle backend ve frontend teknolojileri üzerinde çalışıyorum. Derslerim ve projelerim bu becerileri uygulamama fırsat verdi.'],
+      ['#about .content p:nth-child(2)', 'Öğrenmeye devam edebileceğim ve anlamlı projelere katkıda bulunabileceğim yeni mezun yazılım mühendisliği fırsatları arıyorum.'],
+      ['#projects h2', 'Seçili projeler'],
+      ['#projects article:nth-of-type(1) p:not(.meta)', 'İzleme listesi, izleme analizleri ve Movie Night planlayıcısı içeren bir iOS film takip uygulaması. Ders projesi, geliştirme aşamasında.'],
+      ['#projects article:nth-of-type(2) h3', 'Akıllı Kampüs REST API'],
+      ['#projects article:nth-of-type(2) p:not(.meta)', 'Kampüs odalarını, sensörleri ve sensör okumalarını yönetmek için Java, JAX-RS ve Maven ile geliştirilmiş bir REST API.'],
+      ['#projects article:nth-of-type(3) h3', 'Yemek Arama ve Saklama Uygulaması'],
+      ['#projects article:nth-of-type(3) p:not(.meta)', 'TheMealDB üzerinde arama yapan ve yemekleri Room ile yerel olarak saklayan Kotlin ve Compose uygulaması.'],
+      ['#projects article:nth-of-type(4) p:not(.meta)', 'Kotlin ve Jetpack Compose ile geliştirilmiş bir Android matematik oyunu.'],
+      ['#education h2', 'Eğitim'],
+      ['#education .item:nth-child(1) h3', 'Bilgisayar Bilimi Lisansı'],
+      ['#education .item:nth-child(1) p', 'University of Westminster · Londra<br>Eylül 2024 – devam ediyor · Beklenen mezuniyet Mayıs 2027'],
+      ['#education .item:nth-child(2) h3', 'Reklamcılık Lisansı'],
+      ['#education .item:nth-child(2) p', 'Bahçeşehir Üniversitesi · İstanbul<br>Eylül 2018 – Haziran 2022'],
+      ['#education .item:nth-child(3) h3', 'İngilizce Sertifikası (TOEFL &amp; IELTS)'],
+      ['#education .item:nth-child(3) p', 'IAE · San Diego<br>Nisan 2023 – Nisan 2024'],
+      ['#links h2', 'Bağlantılar'],
+      ['#back-to-top', 'Yukarı dön ↑'],
+      ['#links .content > p', 'Diğer çalışmalarımı keşfedebilir ve benimle bağlantı kurabilirsiniz.']
+    ];
+    document.querySelectorAll('.project-link').forEach(el => translations.push([el, 'Projeyi GitHub’da incele ↗']));
+    const entries = translations.map(([target, tr]) => {
+      const el = typeof target === 'string' ? document.querySelector(target) : target;
+      return { el, en: el.innerHTML, tr };
+    });
+    let turkish = false;
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      turkish = !turkish;
+      entries.forEach(({ el, en, tr }) => { el.innerHTML = turkish ? tr : en; });
+      document.documentElement.lang = turkish ? 'tr' : 'en';
+      button.textContent = turkish ? 'English' : 'Türkçe';
+      button.lang = turkish ? 'en' : 'tr';
+      button.setAttribute('aria-label', turkish ? 'Switch language to English' : 'Türkçeye geç');
+      document.querySelector('nav').setAttribute('aria-label', turkish ? 'Ana gezinme' : 'Main navigation');
+      document.title = turkish ? 'Batuhan Amirzehni | Yazılım Mühendisliği' : 'Batuhan Amirzehni | Software Engineering';
+    });
+  })();
+</script>
+<script>
+  if ('IntersectionObserver' in window && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('is-visible'); obs.unobserve(entry.target); }
+      });
+    }, { threshold: .1 });
+    document.querySelectorAll('section h2, #about .content, #projects .item, #education .item, #links .content').forEach(el => {
+      el.classList.add('reveal');
+      observer.observe(el);
+    });
+  }
+</script>
 </body>
 </html>
